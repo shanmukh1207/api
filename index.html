@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOL Store - Best Deals Online 😂</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#131921;--dark:#232f3e;--orange:#ff9900;--yellow:#febd69;
+  --text:#0f1111;--muted:#565959;--link:#007185;--green:#007600;
+  --red:#cc0c39;--bg:#eaeded;--white:#fff;--border:#d5d9d9;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+
+/* NAV */
+nav{background:var(--navy);display:flex;align-items:center;padding:8px 16px;gap:10px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nav-logo{color:#fff;font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap;border:2px solid transparent;padding:4px 8px;border-radius:3px;cursor:pointer;flex-shrink:0;transition:border-color .15s}
+.nav-logo:hover{border-color:#fff}
+.nav-logo span{color:var(--yellow)}
+.nav-loc{color:#fff;font-size:12px;border:2px solid transparent;padding:4px 6px;border-radius:3px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:border-color .15s}
+.nav-loc:hover{border-color:#fff}
+.nav-loc .lt{color:#aaa;font-size:11px}
+.nav-loc strong{display:block;font-size:13px}
+.nav-search{flex:1;display:flex;border-radius:6px;overflow:hidden;max-width:780px;outline:2px solid var(--orange)}
+.search-cat{background:#f3f3f3;border:none;padding:0 8px;font-size:12px;border-right:1px solid #ccc;cursor:pointer;max-width:110px}
+.nav-search input{flex:1;padding:10px 14px;font-size:15px;border:none;outline:none}
+.search-btn{background:var(--orange);border:none;padding:0 18px;font-size:20px;transition:background .2s}
+.search-btn:hover{background:#e88b00}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.nav-link{color:#fff;font-size:12px;border:2px solid transparent;padding:4px 6px;border-radius:3px;cursor:pointer;white-space:nowrap;transition:border-color .15s}
+.nav-link:hover{border-color:#fff}
+.nav-link strong{display:block;font-size:13px}
+.nav-cart{display:flex;align-items:center;gap:4px;color:#fff;border:2px solid transparent;padding:4px 8px;border-radius:3px;background:none;font-size:13px;position:relative;transition:border-color .15s}
+.nav-cart:hover{border-color:#fff}
+.cart-emoji{font-size:28px}
+.cart-badge{position:absolute;top:-2px;right:32px;background:var(--orange);color:#fff;font-size:11px;font-weight:900;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.nav-cart strong{font-size:14px}
+
+/* SUBNAV */
+.sub-nav{background:var(--dark);display:flex;align-items:center;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.sub-nav::-webkit-scrollbar{display:none}
+.sub-nav a{color:#fff;font-size:13px;padding:9px 12px;border:1px solid transparent;border-radius:3px;white-space:nowrap;display:block;transition:border-color .15s}
+.sub-nav a:hover{border-color:#fff}
+
+/* BANNER */
+.banner{background:linear-gradient(270deg,#0d1a2a,#1a3a5c,#232f3e,#131921);background-size:400% 400%;animation:gshift 12s ease infinite;color:#fff;text-align:center;padding:44px 20px;position:relative;overflow:hidden}
+@keyframes gshift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.banner::before{content:'😂';position:absolute;font-size:160px;opacity:.04;top:-20px;left:0;pointer-events:none}
+.banner::after{content:'🛒';position:absolute;font-size:160px;opacity:.04;bottom:-30px;right:0;pointer-events:none}
+.banner-inner{position:relative;z-index:1}
+.banner h1{font-size:38px;font-weight:900;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--yellow));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:tshine 4s linear infinite;letter-spacing:2px}
+@keyframes tshine{0%{background-position:0 center}100%{background-position:200% center}}
+.banner p{margin-top:10px;color:#aab;font-size:15px}
+.banner-stats{margin-top:20px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.bstat .num{font-size:26px;font-weight:900;color:var(--yellow)}
+.bstat .lbl{font-size:12px;color:#99a}
+
+/* SECTION */
+.section{max-width:1500px;margin:24px auto 0;padding:0 20px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-hdr h2{font-size:20px;font-weight:700}
+.see-all{color:var(--link);font-size:14px;cursor:pointer}
+.see-all:hover{color:var(--orange);text-decoration:underline}
+
+/* DEALS STRIP */
+.deals-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.deal-card{flex-shrink:0;width:155px;background:#fff;border-radius:10px;padding:12px;text-align:center;cursor:pointer;border:2px solid var(--border);transition:all .2s;position:relative}
+.deal-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.deal-card img{width:100%;height:100px;object-fit:contain}
+.dc-title{font-size:12px;font-weight:600;margin:8px 0 4px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.dc-price{font-size:14px;font-weight:700;color:var(--red);text-align:left}
+.dc-badge{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px}
+
+/* CATEGORY PILLS */
+.cat-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.cat-pill{flex-shrink:0;background:#fff;border-radius:40px;padding:9px 18px;display:flex;align-items:center;gap:7px;cursor:pointer;border:2px solid var(--border);font-size:13px;font-weight:600;text-transform:capitalize;transition:all .2s;white-space:nowrap}
+.cat-pill .ci{font-size:18px}
+.cat-pill:hover{border-color:var(--orange);background:#fff8ee}
+.cat-pill.active{background:var(--navy);color:var(--yellow);border-color:var(--navy)}
+
+/* TOOLBAR */
+.toolbar{max-width:1500px;margin:18px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+.tb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#product-count{font-size:14px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:4px;background:#e8f4f8;border:1px solid var(--link);color:var(--link);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .15s}
+.chip:hover{background:#fdd;border-color:var(--red);color:var(--red)}
+.price-wrap{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:13px}
+.price-wrap input{width:60px;border:none;outline:none;font-size:13px;font-family:inherit;text-align:center}
+.go-btn{background:var(--orange);border:none;border-radius:4px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff}
+.go-btn:hover{background:#e88b00}
+.toolbar select{padding:7px 10px;font-size:13px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;outline:none}
+.toolbar select:focus{border-color:var(--orange)}
+
+/* SKELETON */
+.skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:16px 20px;max-width:1500px;margin:0 auto}
+.skel-card{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--border)}
+.skel{background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:6px}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.skel-img{height:190px;margin-bottom:10px}
+.skel-ln{height:12px;margin-bottom:8px}
+.skel-btn{height:36px;border-radius:20px;margin-top:8px}
+
+/* GRID */
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:16px 20px;max-width:1500px;margin:0 auto}
+
+/* CARD */
+.card{background:#fff;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:7px;border:1px solid var(--border);transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.card:hover{box-shadow:0 6px 24px rgba(0,0,0,.14);transform:translateY(-3px)}
+.card-badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.disc-badge{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px}
+.prime-badge{background:#00a8e1;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px}
+.wish-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border:1px solid #ddd;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;z-index:2;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.wish-btn:hover{transform:scale(1.15)}
+.wish-btn.on{background:#fff0f0;border-color:#ffaaaa}
+.img-wrap{cursor:pointer;overflow:hidden;border-radius:8px;background:#f8f8f8;height:190px;display:flex;align-items:center;justify-content:center}
+.img-wrap img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s ease}
+.card:hover .img-wrap img{transform:scale(1.06)}
+.card-brand{font-size:11px;color:var(--muted);font-weight:500;text-transform:capitalize}
+.card-title{font-size:13.5px;font-weight:600;line-height:1.4;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .15s}
+.card-title:hover{color:#c7511f}
+.card-stars{display:flex;align-items:center;gap:4px;font-size:12px}
+.gold{color:#ff9900}
+.rev{color:var(--link);font-size:11px}
+.price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.p-cur{font-size:20px;font-weight:700}
+.p-orig{font-size:13px;color:var(--muted);text-decoration:line-through}
+.p-save{font-size:12px;color:var(--green);font-weight:600}
+.card-del{font-size:12px;color:var(--link);font-weight:600}
+.in-stock{font-size:12px;color:var(--green);font-weight:600}
+.low-stock{font-size:12px;color:#c7511f;font-weight:600}
+.out-stock{font-size:12px;color:var(--red);font-weight:600}
+.add-btn{margin-top:4px;background:var(--yellow);border:none;border-radius:20px;padding:9px 12px;font-size:13px;font-weight:700;transition:background .2s,transform .1s;width:100%}
+.add-btn:hover{background:var(--orange)}
+.add-btn:active{transform:scale(.97)}
+
+/* LOAD MORE */
+.lm-wrap{text-align:center;padding:24px 20px 40px}
+.lm-btn{background:var(--yellow);border:none;border-radius:24px;padding:12px 40px;font-size:15px;font-weight:700;transition:background .2s}
+.lm-btn:hover{background:var(--orange)}
+.lm-btn:disabled{background:#ddd;color:#999;cursor:not-allowed}
+
+/* BACK TO TOP */
+.btt{position:fixed;bottom:28px;right:22px;background:var(--navy);color:var(--yellow);border:none;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:150;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s}
+.btt.on{display:flex}
+.btt:hover{transform:translateY(-2px)}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;backdrop-filter:blur(2px)}
+.overlay.open{display:block}
+
+/* CART SIDEBAR */
+.cart-sb{position:fixed;top:0;right:-460px;width:440px;height:100%;background:#fff;z-index:400;display:flex;flex-direction:column;transition:right .3s ease;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+.cart-sb.open{right:0}
+.cart-hdr{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cart-hdr h2{font-size:18px}
+.cart-cls{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;opacity:.8;transition:opacity .15s}
+.cart-cls:hover{opacity:1}
+.cart-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.cart-empty{text-align:center;color:var(--muted);padding:48px 20px}
+.cart-empty .ei{font-size:56px;display:block;margin-bottom:14px}
+.ci{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid #f0f0f0}
+.ci img{width:76px;height:76px;object-fit:contain;flex-shrink:0;border:1px solid #eee;border-radius:6px;padding:4px;background:#fafafa}
+.ci-info{flex:1;min-width:0}
+.ci-title{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ci-brand{font-size:11px;color:var(--muted);margin-bottom:5px}
+.ci-price{font-size:15px;font-weight:700;color:#c7511f;margin-bottom:8px}
+.qty-row{display:flex;align-items:center;gap:8px}
+.qty-btn{width:28px;height:28px;border:1px solid var(--border);background:#f7f8f8;border-radius:4px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:#ddd}
+.qty-n{font-weight:700;min-width:22px;text-align:center;font-size:14px}
+.rm-btn{background:none;border:none;color:var(--link);font-size:12px;cursor:pointer;margin-left:auto;text-decoration:underline}
+.rm-btn:hover{color:var(--red)}
+.cart-ftr{padding:16px 20px;border-top:2px solid #f0f0f0;flex-shrink:0;background:#fafafa}
+.cart-sum{margin-bottom:14px}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--muted)}
+.sum-row.tot{font-size:18px;font-weight:700;color:var(--text);border-top:1px solid #ddd;margin-top:6px;padding-top:10px}
+.chk-btn{width:100%;background:var(--yellow);border:none;border-radius:24px;padding:13px;font-size:15px;font-weight:700;transition:background .2s}
+.chk-btn:hover{background:var(--orange)}
+.chk-btn:disabled{background:#e0e0e0;color:#aaa;cursor:not-allowed}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-ov.open{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:920px;width:100%;max-height:90vh;overflow-y:auto;padding:32px;position:relative;display:flex;gap:32px}
+.modal-cls{position:absolute;top:14px;right:14px;background:#f0f0f0;border:none;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-cls:hover{background:#ddd}
+.modal-left{flex-shrink:0;width:280px}
+.modal-imgw{background:#f8f8f8;border-radius:10px;padding:20px;height:300px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.modal-imgw img{width:100%;height:100%;object-fit:contain}
+.modal-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.thumb{width:48px;height:48px;border:2px solid var(--border);border-radius:6px;padding:4px;cursor:pointer;object-fit:contain;background:#fafafa;transition:border-color .15s}
+.thumb:hover,.thumb.on{border-color:var(--orange)}
+.modal-right{flex:1;min-width:0}
+.m-brand{font-size:12px;color:var(--link);font-weight:600;margin-bottom:4px;text-transform:capitalize}
+.m-cat{font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:capitalize}
+.m-title{font-size:20px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.m-stars{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:18px}
+.m-stars .rev{color:var(--link);font-size:13px}
+.m-prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.m-price{font-size:30px;font-weight:700}
+.m-orig{font-size:16px;color:var(--muted);text-decoration:line-through}
+.m-save{font-size:14px;color:var(--green);font-weight:600}
+.m-del{font-size:13px;color:var(--link);font-weight:600;margin-bottom:14px}
+.m-stock{font-size:14px;margin-bottom:14px}
+.m-desc{font-size:14px;color:#444;line-height:1.7;margin-bottom:20px;max-height:130px;overflow-y:auto;padding-right:4px}
+.m-actions{display:flex;gap:12px;flex-wrap:wrap}
+.m-add{flex:1;background:var(--yellow);border:none;border-radius:24px;padding:12px 20px;font-size:15px;font-weight:700;transition:background .2s}
+.m-add:hover{background:var(--orange)}
+.m-buy{flex:1;background:var(--orange);border:none;border-radius:24px;padding:12px 20px;font-size:15px;font-weight:700;transition:background .2s}
+.m-buy:hover{background:#e88b00}
+
+/* SUCCESS */
+.suc-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:700;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.suc-ov.open{display:flex}
+.suc-box{background:#fff;border-radius:16px;padding:48px 40px;text-align:center;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.suc-icon{font-size:70px;display:block;margin-bottom:18px;animation:bonce .6s ease}
+@keyframes bonce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.suc-box h2{font-size:26px;margin-bottom:10px}
+.suc-box p{color:var(--muted);margin-bottom:24px;font-size:15px;line-height:1.6}
+.suc-ok{background:var(--yellow);border:none;border-radius:24px;padding:12px 36px;font-size:15px;font-weight:700;transition:background .2s}
+.suc-ok:hover{background:var(--orange)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(19,25,33,.96);color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;z-index:800;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* NO RESULTS */
+#no-results{display:none;text-align:center;padding:80px 20px;max-width:1500px;margin:0 auto}
+#no-results .nr-icon{font-size:64px;display:block;margin-bottom:16px}
+#no-results h3{font-size:20px;margin-bottom:8px}
+#no-results p{color:var(--muted)}
+
+/* FOOTER */
+.footer-top{margin-top:40px;background:var(--dark);color:#ccc;padding:40px 20px 30px}
+.f-grid{max-width:1200px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px}
+.f-col h4{color:#fff;font-size:15px;margin-bottom:14px}
+.f-col a{display:block;color:#bbb;font-size:13px;margin-bottom:8px;cursor:pointer;transition:color .15s}
+.f-col a:hover{color:#fff}
+.footer-bot{background:var(--navy);color:#777;text-align:center;padding:16px 20px;font-size:13px}
+.f-logo{font-weight:900;color:#fff;font-size:18px;margin-bottom:4px}
+.f-logo span{color:var(--yellow)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){#products,.skel-grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}}
+@media(max-width:860px){
+  #products,.skel-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+  .modal{flex-direction:column;padding:24px;gap:20px}
+  .modal-left{width:100%}
+  .modal-imgw{height:220px}
+  .banner h1{font-size:28px}
+}
+@media(max-width:600px){
+  #products,.skel-grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+  .cart-sb{width:100%;right:-100%}
+  .nav-link,.nav-loc{display:none}
+  .search-cat{display:none}
+  .banner h1{font-size:22px}
+  .banner-stats{gap:16px}
+  .toolbar{flex-direction:column;align-items:flex-start}
+  .tb-right{width:100%;flex-wrap:wrap}
+  .price-wrap input{width:52px}
+  .section{padding:0 12px}
+  .banner{padding:28px 12px}
+}
+@media(max-width:380px){
+  #products,.skel-grid{grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .card{padding:10px}
+  .add-btn{font-size:12px;padding:8px}
+  .img-wrap{height:150px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">LOL<span>Store</span></div>
+  <div class="nav-loc"><div class="lt">📍 Deliver to</div><strong>Your Location</strong></div>
+  <div class="nav-search">
+    <select class="search-cat" id="search-cat"><option value="">All</option></select>
+    <input type="text" id="search-input" placeholder="Search LOL Store..." />
+    <button class="search-btn">🔍</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-link">Hello, Sign in<strong>Account & Lists</strong></div>
+    <div class="nav-link">Returns<strong>& Orders</strong></div>
+    <button class="nav-cart" id="cart-btn">
+      <span class="cart-emoji">🛒</span>
+      <span id="cart-badge" class="cart-badge">0</span>
+      <strong>Cart</strong>
+    </button>
+  </div>
+</nav>
+
+<!-- SUBNAV -->
+<div class="sub-nav" id="sub-nav">
+  <a href="#">☰ All</a>
+  <a href="#">Today's Deals</a>
+  <a href="#">Customer Service</a>
+  <a href="#">Registry</a>
+  <a href="#">Prime 😂</a>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-inner">
+    <h1>😂 LOL Store 😂</h1>
+    <p>Where every deal is so good it's absolutely hilarious</p>
+    <div class="banner-stats">
+      <div class="bstat"><div class="num" id="stat-total">...</div><div class="lbl">Products</div></div>
+      <div class="bstat"><div class="num">200+</div><div class="lbl">Brands</div></div>
+      <div class="bstat"><div class="num">FREE</div><div class="lbl">Delivery $50+</div></div>
+      <div class="bstat"><div class="num">24/7</div><div class="lbl">LOL Support</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEALS -->
+<div class="section">
+  <div class="sec-hdr">
+    <h2>🔥 Today's Hot Deals</h2>
+    <span class="see-all" id="see-deals">See all deals →</span>
+  </div>
+  <div class="deals-scroll" id="deals-scroll"></div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="sec-hdr"><h2>🛍️ Shop by Category</h2></div>
+  <div class="cat-scroll" id="cat-scroll"></div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="tb-left">
+    <span id="product-count">Loading...</span>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="tb-right">
+    <div class="price-wrap">
+      <span>$</span>
+      <input type="number" id="pmin" placeholder="Min" min="0" />
+      <span>—</span>
+      <input type="number" id="pmax" placeholder="Max" min="0" />
+      <button class="go-btn" id="price-go">Go</button>
+    </div>
+    <select id="rating-sel">
+      <option value="0">⭐ All Ratings</option>
+      <option value="4.5">4.5★ & above</option>
+      <option value="4">4★ & above</option>
+      <option value="3">3★ & above</option>
+    </select>
+    <select id="sort-sel">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: Low → High</option>
+      <option value="high">Price: High → Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="discount">Best Discount</option>
+    </select>
+  </div>
+</div>
+
+<!-- SKELETON -->
+<div class="skel-grid" id="skel-grid"></div>
+
+<!-- NO RESULTS -->
+<div id="no-results">
+  <span class="nr-icon">😅</span>
+  <h3>No products found</h3>
+  <p>Try adjusting your search or filters</p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products"></div>
+<div class="lm-wrap" id="lm-wrap" style="display:none">
+  <button class="lm-btn" id="lm-btn">Load More Products 😂</button>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" title="Back to top">↑</button>
+
+<!-- FOOTER -->
+<div class="footer-top">
+  <div class="f-grid">
+    <div class="f-col"><h4>Get to Know Us</h4><a>About LOL Store</a><a>Careers</a><a>Press Releases</a></div>
+    <div class="f-col"><h4>Make Money</h4><a>Sell on LOL Store</a><a>Become an Affiliate</a><a>Advertise</a></div>
+    <div class="f-col"><h4>Payment</h4><a>LOL Card</a><a>Shop with Points</a><a>Currency Converter</a></div>
+    <div class="f-col"><h4>Help</h4><a>Your Account</a><a>Your Orders</a><a>Shipping Rates</a><a>Returns</a></div>
+  </div>
+</div>
+<div class="footer-bot">
+  <div class="f-logo">LOL<span>Store</span></div>
+  <p>© 2026 LOL Store, Inc. All laughs reserved. 😂</p>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sb" id="cart-sb">
+  <div class="cart-hdr">
+    <h2>🛒 Shopping Cart</h2>
+    <button class="cart-cls" id="cart-cls">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-ftr">
+    <div class="cart-sum" id="cart-sum"></div>
+    <button class="chk-btn" id="chk-btn" disabled>Proceed to Checkout 😂</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-ov" id="modal-ov">
+  <div class="modal">
+    <button class="modal-cls" id="modal-cls">✕</button>
+    <div class="modal-left">
+      <div class="modal-imgw"><img id="m-img" src="" alt="" /></div>
+      <div class="modal-thumbs" id="m-thumbs"></div>
+    </div>
+    <div class="modal-right">
+      <div class="m-brand" id="m-brand"></div>
+      <div class="m-cat"   id="m-cat"></div>
+      <div class="m-title" id="m-title"></div>
+      <div class="m-stars" id="m-stars"></div>
+      <div class="m-prow">
+        <span class="m-price" id="m-price"></span>
+        <span class="m-orig"  id="m-orig"></span>
+        <span class="m-save"  id="m-save"></span>
+      </div>
+      <div class="m-del">✈️ FREE delivery on orders over $50</div>
+      <div class="m-stock" id="m-stock"></div>
+      <div class="m-desc"  id="m-desc"></div>
+      <div class="m-actions">
+        <button class="m-add" id="m-add">🛒 Add to Cart</button>
+        <button class="m-buy" id="m-buy">⚡ Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="suc-ov" id="suc-ov">
+  <div class="suc-box">
+    <span class="suc-icon">🎉</span>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping at LOL Store!<br>Your items are on their way. 😂📦</p>
+    <button class="suc-ok" id="suc-ok">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const CAT_EMOJI = {
+  "electronics":"📱","jewelery":"💍","men's clothing":"👔","women's clothing":"👗",
+  "smartphones":"📱","laptops":"💻","fragrances":"🌸","skincare":"✨","groceries":"🛒",
+  "home-decoration":"🏠","furniture":"🪑","tops":"👚","womens-dresses":"👗",
+  "womens-shoes":"👠","mens-shirts":"👔","mens-shoes":"👟","mens-watches":"⌚",
+  "womens-watches":"⌚","womens-bags":"👜","womens-jewellery":"💎","sunglasses":"🕶️",
+  "automotive":"🚗","motorcycle":"🏍️","lighting":"💡","sports-accessories":"⚽",
+  "vehicle":"🚙","beauty":"💄","kitchen-accessories":"🍳","garden":"🌿",
+};
+
+// ── STATE ──
+let allProducts = [];
+let shown = 0;
+const PG = 24;
+const F = { cat:"all", q:"", pmin:0, pmax:Infinity, stars:0, sort:"default" };
+const dealSet  = new Set();
+const primeSet = new Set();
+const wish     = new Set(JSON.parse(localStorage.getItem("lol-wish")||"[]"));
+let   cart     = JSON.parse(localStorage.getItem("lol-cart")||"[]");
+let   curProd  = null;
+const stockCache = {};
+
+// ── SKELETON ──
+(function(){
+  const g = document.getElementById("skel-grid");
+  g.innerHTML = Array(24).fill(`
+    <div class="skel-card">
+      <div class="skel skel-img"></div>
+      <div class="skel skel-ln" style="width:50%;margin-bottom:6px"></div>
+      <div class="skel skel-ln"></div>
+      <div class="skel skel-ln" style="width:70%"></div>
+      <div class="skel skel-ln" style="width:40%"></div>
+      <div class="skel skel-btn"></div>
+    </div>`).join("");
+})();
+
+// ── NORMALIZE ──
+function normD(p){
+  const disc = parseFloat((p.price*(1-p.discountPercentage/100)).toFixed(2));
+  return {
+    id:`d_${p.id}`,title:p.title,description:p.description,
+    price:disc,originalPrice:parseFloat(p.price.toFixed(2)),
+    discount:Math.round(p.discountPercentage),
+    rating:parseFloat((p.rating||4).toFixed(1)),
+    reviewCount:(p.stock||10)*12,stock:p.stock||10,
+    brand:p.brand||"LOL Brand",
+    category:(p.category||"other").toLowerCase(),
+    image:p.thumbnail||p.images?.[0],
+    images:p.images||[],
+  };
+}
+function normF(p){
+  const disc = Math.floor(Math.random()*28)+5;
+  return {
+    id:`f_${p.id}`,title:p.title,description:p.description,
+    price:p.price,originalPrice:parseFloat((p.price/(1-disc/100)).toFixed(2)),
+    discount:disc,rating:p.rating?.rate??4.0,
+    reviewCount:p.rating?.count??100,
+    stock:Math.floor(Math.random()*50)+5,
+    brand:"LOL Brand",
+    category:(p.category||"other").toLowerCase(),
+    image:p.image,images:[p.image],
+  };
+}
+
+// ── UTILS ──
+function stars(r){
+  const f=Math.round(Math.max(0,Math.min(5,r)));
+  return `<span class="gold">${'★'.repeat(f)}${'☆'.repeat(5-f)}</span>`;
+}
+function getStock(p){
+  if(stockCache[p.id]===undefined) stockCache[p.id]=p.stock??Math.floor(Math.random()*40)+1;
+  return stockCache[p.id];
+}
+function stockLabel(p){
+  const s=getStock(p);
+  if(s===0) return `<span class="out-stock">✘ Out of Stock</span>`;
+  if(s<=5)  return `<span class="low-stock">⚠ Only ${s} left!</span>`;
+  return `<span class="in-stock">✔ In Stock</span>`;
+}
+let toastT;
+function toast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove("show"),2600);
+}
+function saveCart(){ localStorage.setItem("lol-cart",JSON.stringify(cart)); }
+function saveWish(){ localStorage.setItem("lol-wish",JSON.stringify([...wish])); }
+
+// ── CART ──
+function cartTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+function cartCount(){ return cart.reduce((s,i)=>s+i.qty,0); }
+function badge(){ document.getElementById("cart-badge").textContent=cartCount(); }
+
+function addToCart(p){
+  const ex=cart.find(i=>i.id===p.id);
+  if(ex) ex.qty++; else cart.push({id:p.id,title:p.title,price:p.price,image:p.image,brand:p.brand,qty:1});
+  saveCart(); badge(); toast("✅ Added to cart!");
+}
+
+window.removeFromCart=function(id){
+  cart=cart.filter(i=>i.id!==id); saveCart(); badge(); renderCart();
+};
+window.changeQty=function(id,d){
+  const it=cart.find(i=>i.id===id); if(!it) return;
+  it.qty+=d; if(it.qty<=0){ removeFromCart(id); return; }
+  saveCart(); badge(); renderCart();
+};
+
+function renderCart(){
+  const body=document.getElementById("cart-body");
+  const sum =document.getElementById("cart-sum");
+  const btn =document.getElementById("chk-btn");
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><span class="ei">🛒</span><p>Your cart is empty</p><span>Go add some hilarious deals!</span></div>`;
+    sum.innerHTML=""; btn.disabled=true; return;
+  }
+  btn.disabled=false;
+  body.innerHTML=cart.map(it=>`
+    <div class="ci">
+      <img src="${it.image}" alt="${it.title}" />
+      <div class="ci-info">
+        <div class="ci-title">${it.title}</div>
+        <div class="ci-brand">${it.brand||""}</div>
+        <div class="ci-price">$${(it.price*it.qty).toFixed(2)}</div>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty('${it.id}',-1)">−</button>
+          <span class="qty-n">${it.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${it.id}',+1)">+</button>
+          <button class="rm-btn" onclick="removeFromCart('${it.id}')">Remove</button>
+        </div>
+      </div>
+    </div>`).join("");
+  const sub=cartTotal(), ship=sub>=50?0:5.99, tot=sub+ship;
+  sum.innerHTML=`
+    <div class="sum-row"><span>Subtotal (${cartCount()} items)</span><span>$${sub.toFixed(2)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>${ship===0?'<span style="color:#007600;font-weight:700">FREE ✅</span>':'$'+ship.toFixed(2)}</span></div>
+    <div class="sum-row tot"><span>Order Total</span><span>$${tot.toFixed(2)}</span></div>`;
+}
+
+function openCart(){ renderCart(); document.getElementById("cart-sb").classList.add("open"); document.getElementById("overlay").classList.add("open"); }
+function closeCart(){ document.getElementById("cart-sb").classList.remove("open"); document.getElementById("overlay").classList.remove("open"); }
+
+// ── MODAL ──
+function openModal(p){
+  curProd=p;
+  document.getElementById("m-img").src=p.image;
+  document.getElementById("m-img").alt=p.title;
+  document.getElementById("m-brand").textContent=p.brand||"LOL Brand";
+  document.getElementById("m-cat").textContent=`${CAT_EMOJI[p.category]??"🏷️"} ${p.category}`;
+  document.getElementById("m-title").textContent=p.title;
+  document.getElementById("m-stars").innerHTML=`${stars(p.rating)} <span class="rev">(${p.reviewCount.toLocaleString()} reviews)</span>`;
+  document.getElementById("m-price").textContent=`$${p.price}`;
+  document.getElementById("m-orig").textContent=`$${p.originalPrice}`;
+  document.getElementById("m-save").textContent=`Save ${p.discount}%`;
+  const s=getStock(p);
+  document.getElementById("m-stock").innerHTML=s===0?`<span class="out-stock">✘ Out of Stock</span>`:s<=5?`<span class="low-stock">⚠ Only ${s} left!</span>`:`<span class="in-stock">✔ In Stock</span>`;
+  document.getElementById("m-desc").textContent=p.description;
+  const imgs=p.images?.length>1?p.images.slice(0,5):[p.image];
+  document.getElementById("m-thumbs").innerHTML=imgs.map((s,i)=>`<img class="thumb${i===0?" on":""}" src="${s}" alt="" />`).join("");
+  document.getElementById("m-thumbs").querySelectorAll(".thumb").forEach(t=>{
+    t.addEventListener("click",()=>{
+      document.getElementById("m-img").src=t.src;
+      document.getElementById("m-thumbs").querySelectorAll(".thumb").forEach(x=>x.classList.remove("on"));
+      t.classList.add("on");
+    });
+  });
+  document.getElementById("modal-ov").classList.add("open");
+}
+function closeModal(){ document.getElementById("modal-ov").classList.remove("open"); curProd=null; }
+
+// ── FILTER / SORT ──
+function getFiltered(){
+  let list=[...allProducts];
+  if(F.cat!=="all")       list=list.filter(p=>p.category===F.cat);
+  if(F.q)                 list=list.filter(p=>[p.title,p.description,p.category,p.brand||""].join(" ").toLowerCase().includes(F.q));
+  if(F.pmax<Infinity)     list=list.filter(p=>p.price>=F.pmin&&p.price<=F.pmax);
+  if(F.stars>0)           list=list.filter(p=>p.rating>=F.stars);
+  if(F.sort==="low")      list.sort((a,b)=>a.price-b.price);
+  if(F.sort==="high")     list.sort((a,b)=>b.price-a.price);
+  if(F.sort==="rating")   list.sort((a,b)=>b.rating-a.rating);
+  if(F.sort==="discount") list.sort((a,b)=>b.discount-a.discount);
+  return list;
+}
+
+function renderProducts(reset=true){
+  const grid=document.getElementById("products");
+  const nr=document.getElementById("no-results");
+  const lm=document.getElementById("lm-wrap");
+  const filtered=getFiltered();
+  if(reset){ grid.innerHTML=""; shown=0; }
+  if(!filtered.length){
+    nr.style.display="block"; lm.style.display="none";
+    document.getElementById("product-count").textContent="0 results"; return;
+  }
+  nr.style.display="none";
+  document.getElementById("product-count").textContent=`${filtered.length.toLocaleString()} result${filtered.length!==1?"s":""}`;
+  filtered.slice(shown,shown+PG).forEach(p=>{
+    const isW=wish.has(p.id), isD=dealSet.has(p.id), isPr=primeSet.has(p.id);
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <div class="card-badges">
+        ${isD?`<span class="disc-badge">-${p.discount}%</span>`:""}
+        ${isPr?`<span class="prime-badge">PRIME 😂</span>`:""}
+      </div>
+      <button class="wish-btn${isW?" on":""}">${isW?"❤️":"🤍"}</button>
+      <div class="img-wrap"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
+      <div class="card-brand">${p.brand||""}</div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-stars">${stars(p.rating)} <span class="rev">(${p.reviewCount.toLocaleString()})</span></div>
+      <div class="price-row">
+        <span class="p-cur">$${p.price}</span>
+        <span class="p-orig">$${p.originalPrice}</span>
+        <span class="p-save">-${p.discount}%</span>
+      </div>
+      <div class="card-del">✈️ FREE delivery</div>
+      ${stockLabel(p)}
+      <button class="add-btn">🛒 Add to Cart</button>`;
+    card.querySelector(".img-wrap").addEventListener("click",()=>openModal(p));
+    card.querySelector(".card-title").addEventListener("click",()=>openModal(p));
+    card.querySelector(".add-btn").addEventListener("click",e=>{e.stopPropagation();addToCart(p);});
+    card.querySelector(".wish-btn").addEventListener("click",e=>{
+      e.stopPropagation();
+      const btn=e.currentTarget;
+      if(wish.has(p.id)){ wish.delete(p.id); btn.textContent="🤍"; btn.classList.remove("on"); toast("💔 Removed from wishlist"); }
+      else{ wish.add(p.id); btn.textContent="❤️"; btn.classList.add("on"); toast("❤️ Added to wishlist!"); }
+      saveWish();
+    });
+    grid.appendChild(card);
+  });
+  shown+=Math.min(PG,filtered.slice(shown).length);
+  lm.style.display=shown<filtered.length?"block":"none";
+}
+
+function applyFilters(){ renderProducts(true); updateChips(); }
+
+function updateChips(){
+  const el=document.getElementById("chips");
+  const items=[];
+  if(F.cat!=="all")   items.push({l:`📂 ${F.cat}`,k:"cat"});
+  if(F.q)             items.push({l:`🔍 "${F.q}"`,k:"q"});
+  if(F.pmax<Infinity) items.push({l:`💰 $${F.pmin}–$${F.pmax}`,k:"price"});
+  if(F.stars>0)       items.push({l:`⭐ ${F.stars}+`,k:"stars"});
+  el.innerHTML=items.map(c=>`<span class="chip" data-k="${c.k}">${c.l} ✕</span>`).join("");
+  el.querySelectorAll(".chip").forEach(ch=>{
+    ch.addEventListener("click",()=>{
+      const k=ch.dataset.k;
+      if(k==="cat"){ F.cat="all"; document.querySelectorAll(".cat-pill").forEach(b=>b.classList.remove("active")); document.querySelector(".cat-pill[data-cat='all']")?.classList.add("active"); }
+      if(k==="q")  { F.q=""; document.getElementById("search-input").value=""; }
+      if(k==="price"){ F.pmin=0; F.pmax=Infinity; document.getElementById("pmin").value=""; document.getElementById("pmax").value=""; }
+      if(k==="stars"){ F.stars=0; document.getElementById("rating-sel").value="0"; }
+      applyFilters();
+    });
+  });
+}
+
+// ── DEALS STRIP ──
+function renderDeals(){
+  const deals=[...allProducts].filter(p=>dealSet.has(p.id)).sort((a,b)=>b.discount-a.discount).slice(0,20);
+  const c=document.getElementById("deals-scroll");
+  c.innerHTML=deals.map(p=>`
+    <div class="deal-card" data-id="${p.id}">
+      <span class="dc-badge">-${p.discount}%</span>
+      <img src="${p.image}" alt="${p.title}" loading="lazy" />
+      <div class="dc-title">${p.title}</div>
+      <div class="dc-price">$${p.price}</div>
+    </div>`).join("");
+  c.addEventListener("click",e=>{
+    const card=e.target.closest(".deal-card");
+    if(!card) return;
+    const p=allProducts.find(x=>x.id===card.dataset.id);
+    if(p) openModal(p);
+  });
+}
+
+// ── CATEGORY PILLS ──
+function buildCats(){
+  const cats=["all",...new Set(allProducts.map(p=>p.category))].sort();
+  const scroll=document.getElementById("cat-scroll");
+  scroll.innerHTML=cats.map(cat=>`
+    <button class="cat-pill${cat==="all"?" active":""}" data-cat="${cat}">
+      <span class="ci">${cat==="all"?"🛍️":(CAT_EMOJI[cat]??"🏷️")}</span>
+      ${cat==="all"?"All Products":cat}
+    </button>`).join("");
+  scroll.addEventListener("click",e=>{
+    const btn=e.target.closest(".cat-pill"); if(!btn) return;
+    scroll.querySelectorAll(".cat-pill").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    F.cat=btn.dataset.cat; applyFilters();
+  });
+
+  // Populate sub-nav dynamically
+  const sn=document.getElementById("sub-nav");
+  [...new Set(allProducts.map(p=>p.category))].slice(0,8).forEach(cat=>{
+    const a=document.createElement("a"); a.href="#";
+    a.textContent=`${CAT_EMOJI[cat]??"🏷️"} ${cat}`;
+    a.addEventListener("click",e=>{
+      e.preventDefault(); F.cat=cat;
+      scroll.querySelectorAll(".cat-pill").forEach(b=>b.classList.remove("active"));
+      scroll.querySelector(`.cat-pill[data-cat="${cat}"]`)?.classList.add("active");
+      applyFilters();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    sn.appendChild(a);
+  });
+}
+
+function buildSearchCat(){
+  const sel=document.getElementById("search-cat");
+  [...new Set(allProducts.map(p=>p.category))].sort().forEach(cat=>{
+    const o=document.createElement("option"); o.value=cat; o.textContent=cat; sel.appendChild(o);
+  });
+  sel.addEventListener("change",function(){ F.cat=this.value||"all"; applyFilters(); });
+}
+
+// ── EVENTS ──
+document.getElementById("cart-btn").addEventListener("click",openCart);
+document.getElementById("cart-cls").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("modal-cls").addEventListener("click",closeModal);
+document.getElementById("modal-ov").addEventListener("click",e=>{ if(e.target===document.getElementById("modal-ov")) closeModal(); });
+document.getElementById("m-add").addEventListener("click",()=>{ if(curProd){ addToCart(curProd); closeModal(); openCart(); } });
+document.getElementById("m-buy").addEventListener("click",()=>{ if(curProd){ addToCart(curProd); closeModal(); openCart(); } });
+document.getElementById("chk-btn").addEventListener("click",()=>{
+  closeCart(); cart=[]; saveCart(); badge();
+  document.getElementById("suc-ov").classList.add("open");
+});
+document.getElementById("suc-ok").addEventListener("click",()=>document.getElementById("suc-ov").classList.remove("open"));
+document.getElementById("search-input").addEventListener("input",function(){ F.q=this.value.toLowerCase().trim(); applyFilters(); });
+document.getElementById("sort-sel").addEventListener("change",function(){ F.sort=this.value; applyFilters(); });
+document.getElementById("rating-sel").addEventListener("change",function(){ F.stars=parseFloat(this.value); applyFilters(); });
+document.getElementById("price-go").addEventListener("click",()=>{
+  F.pmin=parseFloat(document.getElementById("pmin").value)||0;
+  const mx=parseFloat(document.getElementById("pmax").value);
+  F.pmax=mx>0?mx:Infinity; applyFilters();
+});
+document.getElementById("lm-btn").addEventListener("click",()=>renderProducts(false));
+document.getElementById("see-deals").addEventListener("click",()=>{
+  F.sort="discount"; document.getElementById("sort-sel").value="discount"; applyFilters();
+  window.scrollTo({top:document.getElementById("products").offsetTop-80,behavior:"smooth"});
+});
+const btt=document.getElementById("btt");
+window.addEventListener("scroll",()=>btt.classList.toggle("on",window.scrollY>500));
+btt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+// ── FETCH ──
+async function init(){
+  const [dr,fr]=await Promise.all([
+    fetch("https://dummyjson.com/products?limit=200"),
+    fetch("https://fakestoreapi.com/products"),
+  ]);
+  const [dd,fd]=await Promise.all([dr.json(),fr.json()]);
+  allProducts=[...(dd.products||[]).map(normD),...fd.map(normF)];
+  allProducts.forEach(p=>{
+    if(Math.random()>.55) dealSet.add(p.id);
+    if(Math.random()>.75) primeSet.add(p.id);
+  });
+  document.getElementById("skel-grid").style.display="none";
+  document.getElementById("stat-total").textContent=allProducts.length+"+";
+  buildCats(); buildSearchCat(); renderDeals();
+  badge(); applyFilters();
+}
+init();
+</script>
+</body>
+</html>
